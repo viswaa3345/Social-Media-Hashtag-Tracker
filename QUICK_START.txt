@@ -1,0 +1,109 @@
+# How to Run in Google Colab
+
+## Method 1: Upload and Run (Easiest)
+
+1. **Upload the entire `hash` folder to your Google Drive**
+   - Just drag and drop to "My Drive"
+
+2. **Open the Colab notebook**
+   - Go to https://colab.research.google.com/
+   - Click "File" → "Upload notebook"
+   - Upload `Hashtag_Tracker_Colab.ipynb` from the hash folder
+   
+3. **Run all cells**
+   - Click "Runtime" → "Run all"
+   - Wait 2-3 minutes for completion
+   
+4. **View results**
+   - Results will display in the notebook
+   - Download output files if needed
+
+## Method 2: Manual Steps
+
+If you prefer to do it manually, create a new Colab notebook and paste this code:
+
+```python
+# 1. Mount Drive
+from google.colab import drive
+drive.mount('/content/drive')
+
+# 2. Navigate to folder (adjust path if needed)
+%cd /content/drive/MyDrive/hash
+
+# 3. Install packages
+!pip install textblob plotly pyyaml
+import nltk
+nltk.download('brown')
+nltk.download('punkt')
+
+# 4. Run analysis
+!python main_pandas.py --enable-sentiment --verbose --top-n 10
+
+# 5. View results
+import pandas as pd
+import glob
+df = pd.read_csv(sorted(glob.glob('output/top_trending_*.csv'))[-1])
+print(df)
+```
+
+## What You'll Get
+
+- **Top 10 trending hashtags** with engagement metrics
+- **Sentiment analysis** for all hashtags
+- **Regional breakdown** by country
+- **Visualizations** (charts and graphs)
+- **Downloadable CSV files** with detailed data
+
+## Folder Structure
+
+```
+hash/
+├── Hashtag_Tracker_Colab.ipynb    ← Open this in Colab
+├── README_COLAB.md                 ← Detailed instructions
+├── QUICK_START.txt                 ← This file
+├── main_pandas.py                  ← Main script
+├── config.py                       ← Configuration
+├── requirements_colab.txt          ← Dependencies
+├── hashtag_tracker/                ← Analysis modules
+│   ├── __init__.py
+│   ├── analyzer.py
+│   ├── api_handler.py
+│   ├── data_processor.py
+│   ├── sentiment.py
+│   └── utils.py
+└── data/                           ← Sample data (13,000 posts)
+    ├── instagram_posts.json
+    ├── twitter_posts.json
+    └── twitter_trending.json
+```
+
+## Troubleshooting
+
+**If the path is different:**
+- Change `/content/drive/MyDrive/hash` to your actual folder location
+- Right-click the folder in Drive → "Copy path" to get the exact path
+
+**If packages fail to install:**
+- Colab already has pandas, numpy, matplotlib
+- Only textblob, plotly, pyyaml need installation
+
+**If analysis fails:**
+- Make sure all files are uploaded correctly
+- Check that data/ folder has the 3 JSON files
+- Verify hashtag_tracker/ folder has all Python files
+
+## Expected Output
+
+```
+📊 Analysis Results:
+- 13,000 posts analyzed
+- 59 unique hashtags identified
+- 39,199 hashtag records processed
+- Top hashtag: #ai (937 posts, 91.20 impact score)
+```
+
+## Questions?
+
+- Check README_COLAB.md for detailed documentation
+- All data is pre-generated (no API keys needed)
+- Analysis runs on Pandas (no Spark installation required)
